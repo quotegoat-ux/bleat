@@ -23,5 +23,6 @@ The rule for what a record may hold lives where the record is stored: the API th
 - "Is this client changing data to suit the server? If so, the rule belongs on the server."
 - Send each create once with every required field left out in turn, then once each with an empty body, a body that is not JSON, and a field of the wrong type. Each answer is a 400 that names the problem, never a 500 and never a stored default.
 - Make the last check of a multi-part write fail, and assert that nothing it would have written is stored.
+- Send a batch that names one live row and one row another client deleted, and one that moves a row onto a deleted parent. Each answer is a 404 and nothing in the batch is stored, never a 200 that saves the live row and drops the other.
 
 Builds on [Boundary Discipline](../principle-boundary-discipline/SKILL.md): this names which boundary owns a rule when several clients share one store.
