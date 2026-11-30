@@ -2,6 +2,15 @@
 
 This port applies the Cursor → Claude Code substitutions in skill bodies. Earlier drafts left them flagged; this revision resolves them. A later pass added a Codex build that shares the same skills; see [Codex port](#codex-port) below.
 
+## 1.18.0 — hidden on every path out, text round-trips, batches that name a deleted row, fade-in flakes
+
+Port-specific: lessons from Quote-Goat/quote-goat-core for 2026-11-23 to 2026-11-30. Keep them on the next sync.
+
+- `principle-boundary-discipline`: a record hidden from someone is hidden on every path out, not only list and detail routes. Live events broadcast to the whole organization sent ids of projects, quotes and threads that subsidiary and dimension access hid, and Devin found the same gap on seven PRs that added a visibility rule (rolled-up totals, "used by" lists, paste, imports, attachments, folder listings). New test: when you add or widen a visibility rule, find every place the record is read, summed or published and call each as a caller the rule hides it from.
+- `principle-test-against-real-shapes`: round-trip every value that becomes text. A copied tag cell holding `Paint` and `Exterior` pasted back as the one tag `Paint, Exterior`, flagged on four PRs and still present in the fix, and saved filters stored labels and broke on a rename.
+- `principle-enforce-where-it-is-stored`: a batch that names a deleted row answers 404 and stores nothing. Three batch routes saved the live rows and dropped the deleted one with a 200, so the screen never reloaded.
+- `principle-test-behavior-not-implementation`: run a UI test again with animations held at their first frame. Four story tests failed in the merge queue this week (seven over two weeks) because they checked visibility while a menu or dialog was still fading in.
+
 ## 1.17.0 — sync to pstack 0.15.46: shorter skills, worker.md, Opus-first routing
 
 Catches the port up with `cursor/plugins` from `4dd1d05` (0.15.36) to `0b46ec3` (0.15.46), five upstream commits touching `pstack/`. `cursor-team-kit` had no changes. The owner chose to take poteto's cuts whole.
