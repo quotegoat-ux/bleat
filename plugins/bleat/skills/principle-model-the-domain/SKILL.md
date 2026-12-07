@@ -25,8 +25,11 @@ State held in a client (a store, a grid, router state, a query cache) has a life
 - What refetches after a write, what is left after a partial failure, and which writes can race?
 - Is every cached query keyed by the organization (and subsidiary) it was read for, so an organization switch can't show the last one's rows?
 - When the server makes a new row's id, which copies still hold the temporary one: the live grid row, a pin, a pending rename that sends a second create?
+- Which state means "not loaded yet" or "failed to load", and how does it differ on screen from "there are none"? A query read for `data` alone shows a failed or pending load as an empty list, and the person acts on it.
 
 The race question needs a run, not an answer. For every control that saves (a toggle, a multi-select, a cell, a drag), test two cases: change it twice before the first save answers, and make the second of two saves fail. In both, the screen must end up showing what the server holds. A control that sends the whole list on each change, or restores a baseline taken before an earlier save landed, fails one of the two.
+
+The load question needs a run too. Make the first load hang, then fail it, and try every control on the screen. The screen says the data did not load and offers Retry, and nothing that saves is enabled until the stored data is in hand. An editor that saves the whole list (a PUT that replaces it) fails this run worst: the first add after a failed load deletes every stored row.
 
 The refetch question needs a run too. Make one change through each write path (autosave, a direct write, undo, redo) and assert that every total or list built from it updates. A refresh that waits for a save indicator to go from saving to saved misses every path that never shows it.
 
