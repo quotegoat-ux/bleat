@@ -2,6 +2,13 @@
 
 This port applies the Cursor → Claude Code substitutions in skill bodies. Earlier drafts left them flagged; this revision resolves them. A later pass added a Codex build that shares the same skills; see [Codex port](#codex-port) below.
 
+## 1.19.0 — a failed load is not "none", and bodies that aren't objects
+
+Port-specific: lessons from Quote-Goat/quote-goat-core for 2026-11-30 to 2026-12-07. Keep them on the next sync.
+
+- `principle-model-the-domain`: a failed or pending load must not look like "there are none". Three bugs this week showed a failed load as an empty editor; in two of them the editor saved the whole list, so the first add deleted every stored row. Devin flagged the same on four more PRs. New run: make the first load hang, then fail it, and try every control; nothing that saves is enabled until the data is in hand.
+- `principle-enforce-where-it-is-stored`: the bad-body test also sends a JSON body that is not an object (`null`, a number, a string) and each field as the wrong type in turn. Ten bugs this week were 500s from exactly these bodies, on about 100 routes for `null` alone, after the test from 1.15.0 checked only an empty body, non-JSON and one wrong-typed field.
+
 ## 1.18.0 — hidden on every path out, text round-trips, batches that name a deleted row, fade-in flakes
 
 Port-specific: lessons from Quote-Goat/quote-goat-core for 2026-11-23 to 2026-11-30. Keep them on the next sync.
