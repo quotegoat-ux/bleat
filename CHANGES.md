@@ -2,6 +2,14 @@
 
 This port applies the Cursor → Claude Code substitutions in skill bodies. Earlier drafts left them flagged; this revision resolves them. A later pass added a Codex build that shares the same skills; see [Codex port](#codex-port) below.
 
+## 1.20.0 — rows that tie on a cursor, every way out, check-then-write
+
+Port-specific: lessons from Quote-Goat/quote-goat-core for 2026-12-07 to 2026-12-14. Keep them on the next sync.
+
+- `principle-test-against-real-shapes`: page through rows that tie on the sort key. Four bugs this week were lists that skipped rows written in one statement, because the cursor carried milliseconds while the column held microseconds, or because the tiebreaker was a column the filter held constant. Each fix found another list on the same helper, and Devin flagged the same precision gap on four more PRs. New check: write several rows in one statement, page with a size of 1, and assert each comes back once. The round-trip bullet also says cut and paste is a move, after Devin flagged cut-then-paste losing data on two Bleat-built PRs.
+- `principle-model-the-domain`: a record that several others point at has more than one way out. Four bugs in a row left a shared task upload behind (its row and its S3 object), each fix finding the next order of deletes. New run: remove the references in every order and assert nothing is left.
+- `principle-separate-before-serializing-shared-state`: a check and the write it guards are one step. Concurrent uploads pushed an organization past its storage limit, and the same check-then-write gap sat in five more upload paths.
+
 ## 1.19.0 — a failed load is not "none", and bodies that aren't objects
 
 Port-specific: lessons from Quote-Goat/quote-goat-core for 2026-11-30 to 2026-12-07. Keep them on the next sync.
