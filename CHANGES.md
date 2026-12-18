@@ -2,6 +2,18 @@
 
 This port applies the Cursor → Claude Code substitutions in skill bodies. Earlier drafts left them flagged; this revision resolves them. A later pass added a Codex build that shares the same skills; see [Codex port](#codex-port) below.
 
+## 1.20.0 — sync to pstack 0.15.51: /no-prose, /reframe, a stricter Eval playbook, Lean 4 in /statechart
+
+Catches the port up with `cursor/plugins` from `0b46ec3` (0.15.46) to `aa9d1df` (0.15.51), five upstream commits touching `pstack/`. `cursor-team-kit` had no changes.
+
+**New skills.** `no-prose` lists the agent-facing prose in scope, turns every rule a code check can enforce into one, deletes what code or checks already enforce, and prunes what's left by blinded ablation against the Eval playbook. `reframe` teaches the expert words for what you are building, borrows words from neighboring fields, and rewrites your description with them. Both drop upstream's `disable-model-invocation` and gain a `menu-description:`. `bleat-help` lists both and says how `/correct` and `/no-prose` split the work.
+
+**Eval playbook.** Scale the design to the change; preregister variants, checks and the promote threshold; pair against an unmodified control, add a negative control and an ablation for multi-part edits; grade deterministically before any judge; swap pairwise order and check for verbosity bias; pilot the baseline, run `k >= 2` trials, audit transcripts for adherence and contamination, and give the operator blinded pairs when prose quality matters. The port keeps its Claude Code transcript path and its own-family judge rule.
+
+**Statechart.** Also compiles a Lean 4 proof into plain-English lemma graphs, proof trees, gaps, failing steps, native code and custom axioms, and its skill text is shorter.
+
+**Sync tooling.** `tools/substitutions.json` maps the glob `.cursor/rules/**` to `.claude/rules/**` before the generic rules-folder rule, which turned it into the prose "CLAUDE.md imports**".
+
 ## 1.19.0 — a repo's own hooks run in multi-repo cloud sessions
 
 Port-specific: Claude Code reads `.claude/settings.json` hooks only from the folder a session starts in. A Projects thread with several repos starts in the parent of its clones, so none of their hooks ran there. In a Quote Goat thread, `git push --no-verify` in quote-goat-core went through although core's `git-guard` hook refuses it.

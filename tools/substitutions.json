@@ -21,6 +21,11 @@
       "rationale": "the per-role override sheet; must run before the generic .cursor/rules/ rule, which would mangle the filename into prose"
     },
     {
+      "pattern": ".cursor/rules/**",
+      "replacement": ".claude/rules/**",
+      "rationale": "a glob over the rules folder: Claude Code reads .claude/rules/*.md as project memory; must run before the generic .cursor/rules/ rule"
+    },
+    {
       "pattern": ".cursor/rules/",
       "replacement": "CLAUDE.md imports",
       "rationale": "Claude Code has no auto-applied rules directory; inclusion is explicit via CLAUDE.md"

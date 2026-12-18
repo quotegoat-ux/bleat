@@ -248,7 +248,7 @@ const README_COMMAND_ORDER = [
   "create-verification-skill", "maintain-verification-skill", "deslop",
   "babysit", "thermo-nuclear-code-quality-review", "make-pr-easy-to-review",
   "fix-ci", "fix-merge-conflicts", "get-pr-comments", "what-did-i-get-done",
-  "bleat-help", "ketchup", "sharpen", "in-your-own-words", "correct",
+  "bleat-help", "ketchup", "sharpen", "reframe", "in-your-own-words", "correct", "no-prose",
   "benchmark-checklist", "create-formal-verification-skill",
   "maintain-formal-verification-skill", "ketchup-video", "statechart",
 ];
