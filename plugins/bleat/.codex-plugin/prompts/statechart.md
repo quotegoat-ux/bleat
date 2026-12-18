@@ -1,6 +1,6 @@
 ---
 name: statechart
-description: check a TLA+ model of a system and draw it as a statechart
+description: check a TLA+ model or a Lean 4 proof and draw it as Mermaid charts
 disable-model-invocation: true
 ---
 
