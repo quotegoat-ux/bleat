@@ -13,7 +13,7 @@ In Claude Code:
 /plugin install bleat@bleat
 ```
 
-The plugin routes on its own once installed. A `SessionStart` hook (on startup, `/clear`, and after `/compact`) injects a short mandate that routes any non-trivial engineering task into `just-bleat-it` before the first response, and a `UserPromptSubmit` hook keeps the mode on for the rest of a session once you invoke it. Explicit user instructions take precedence, and dispatched subagents ignore the mandate. To opt out, delete `hooks/hooks.json` from the installed copy (`~/.claude/plugins/cache/bleat/bleat/<version>/hooks/hooks.json`); a plugin update restores it.
+The plugin routes on its own once installed. A `SessionStart` hook (on startup, `/clear`, and after `/compact`) injects a short mandate that routes any non-trivial engineering task into `just-bleat-it` before the first response, and a `UserPromptSubmit` hook keeps the mode on for the rest of a session once you invoke it. Explicit user instructions take precedence, and dispatched subagents ignore the mandate. In a cloud session that starts above several clones, such as a Projects thread, a `PreToolUse`/`PostToolUse` hook runs each clone's own `.claude/settings.json` hooks, which Claude Code skips there, for clones present when the session started. To opt out, delete `hooks/hooks.json` from the installed copy (`~/.claude/plugins/cache/bleat/bleat/<version>/hooks/hooks.json`); a plugin update restores it.
 
 The skill-authoring routes work best with the `plugin-dev` plugin installed (`/plugin install plugin-dev@claude-plugins-official`); everything else runs without it.
 
