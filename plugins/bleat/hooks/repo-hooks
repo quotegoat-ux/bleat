@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Runs the hooks of each repo a tool call touches, for cloud sessions that
+# started above their clones. See repo-hooks.mjs. Local sessions start in
+# the repo, where Claude Code already runs its hooks, so this exits at once.
+set -euo pipefail
+[[ ${CLAUDE_CODE_REMOTE:-} == true ]] || exit 0
+command -v node >/dev/null || exit 0
+exec node "$(dirname "$0")/repo-hooks.mjs" "$@"

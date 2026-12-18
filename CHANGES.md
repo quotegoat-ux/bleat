@@ -2,6 +2,14 @@
 
 This port applies the Cursor → Claude Code substitutions in skill bodies. Earlier drafts left them flagged; this revision resolves them. A later pass added a Codex build that shares the same skills; see [Codex port](#codex-port) below.
 
+## 1.19.0 — a repo's own hooks run in multi-repo cloud sessions
+
+Port-specific: Claude Code reads `.claude/settings.json` hooks only from the folder a session starts in. A Projects thread with several repos starts in the parent of its clones, so none of their hooks ran there. In a Quote Goat thread, `git push --no-verify` in quote-goat-core went through although core's `git-guard` hook refuses it.
+
+- New `hooks/repo-hooks` (PreToolUse, PostToolUse, and SessionStart on startup or resume). In a cloud session it finds the clone each tool call touches, from the shell's folder, a `cd X` or `git -C X` in the command, or a file tool's path, and runs that clone's own hooks with `CLAUDE_PROJECT_DIR` set to the clone. It honours each hook's `matcher` and a Bash `if` rule, and passes back a block, deny, ask or added context.
+- Only clones already present when the session started count, recorded under `~/.local/state/bleat-repo-hooks/`. A repo cloned later runs no hooks, as Claude Code would not trust it without asking either.
+- Local sessions start in the repo, where Claude Code already runs its hooks, so the script exits at once there. It also does nothing for the clone the session started in.
+
 ## 1.18.0 — hidden on every path out, text round-trips, batches that name a deleted row, fade-in flakes
 
 Port-specific: lessons from Quote-Goat/quote-goat-core for 2026-11-23 to 2026-11-30. Keep them on the next sync.
