@@ -2,6 +2,16 @@
 
 This port applies the Cursor → Claude Code substitutions in skill bodies. Earlier drafts left them flagged; this revision resolves them. A later pass added a Codex build that shares the same skills; see [Codex port](#codex-port) below.
 
+## 1.21.0 — a failed load is not "none", blanks are not zero, the user's clock, rows that tie, every way out, check-then-write
+
+Port-specific: lessons from Quote-Goat/quote-goat-core for 2026-11-30 to 2026-12-21. Keep them on the next sync. The 2026-11-30 and 2026-12-07 weeks were drafted as 1.19.0 and 1.20.0 and closed unmerged when those versions shipped other work, so they land here with this week's.
+
+- `principle-model-the-domain`: a failed or pending load must not look like "there are none". A failed load showed an empty editor in three bugs in early December, and in two of them the editor saved the whole list, so the first add deleted every stored row. The week of 2026-12-14 had about 30 more (#7240 to #7258, #7118 to #7122, #7073 to #7076), plus a refused load that offered a Retry that can never work (#7116) and an offline Retry that showed an empty list (#7130). New run: make the first load hang, fail, be refused, and retry offline, and try every control each time.
+- `principle-model-the-domain`: a record that several others point at has more than one way out. Four bugs in a row left a shared task upload behind (its row and its S3 object), each fix finding the next order of deletes; two more this week (#6929, #6814). New run: remove the references in every order and assert nothing is left.
+- `principle-enforce-where-it-is-stored`: the bad-body test also sends a JSON body that is not an object (`null`, a number, a string) and each field as the wrong type in turn (ten 500s in early December, about 100 routes for `null` alone). New test for numbers and dates that arrive as text: blank, spaces, an empty list item, too large, and garbled. Six bugs this week read a blank as 0 (`Number(" ")`), including a paid map lookup of 0,0 (#7059) and a 500 from a number too big for a bigint (#7058).
+- `principle-test-against-real-shapes`: page through rows that tie on the sort key (four lists skipped rows written in one statement; new size-1 walk check). Cut and paste is a move (Devin on two Bleat-built PRs). New: run on the user's clock and on every machine the team uses. Four bugs this week took "today" from the UTC day or from module load (#7072, #7086, #7056, #7087), and five were scripts or hashes that broke on Windows (`.cmd` spawned without a shell, `\` paths: #6844, #6879, #6853, #7041).
+- `principle-separate-before-serializing-shared-state`: a check and the write it guards are one step. Concurrent uploads pushed an organization past its storage limit, and the same gap sat in five more upload paths.
+
 ## 1.20.0 — sync to pstack 0.15.51: /no-prose, /reframe, a stricter Eval playbook, Lean 4 in /statechart
 
 Catches the port up with `cursor/plugins` from `0b46ec3` (0.15.46) to `aa9d1df` (0.15.51), five upstream commits touching `pstack/`. `cursor-team-kit` had no changes.

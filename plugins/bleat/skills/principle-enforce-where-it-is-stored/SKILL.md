@@ -21,7 +21,8 @@ The rule for what a record may hold lives where the record is stored: the API th
 **The tests:**
 - "If a new client sent the minimal body the API accepts, would the stored row still be valid?"
 - "Is this client changing data to suit the server? If so, the rule belongs on the server."
-- Send each create once with every required field left out in turn, then once each with an empty body, a body that is not JSON, and a field of the wrong type. Each answer is a 400 that names the problem, never a 500 and never a stored default.
+- Send each create once with every required field left out in turn, then once each with an empty body, a body that is not JSON, a JSON body that is not an object (`null`, a number, a string), and each field in turn sent as the wrong type (a name that is a number or an object, an id list that is a string). Each answer is a 400 that names the problem, never a 500 and never a stored default.
+- Send each number or date that arrives as text (a query parameter, a header, a spreadsheet cell) blank (`""`), as spaces (`" "`), with an empty list item (`1,,3`), too large for its column (`1e20`), and garbled (`asOf=garbled`). `Number("")` and `Number(" ")` are 0 and `split(",").map(Number)` turns a gap into 0, so a blank becomes a real value. Each answer is a 400 or a clear "empty", never a guessed 0, a 500 from the database, or a paid lookup the caller never asked for.
 - Make the last check of a multi-part write fail, and assert that nothing it would have written is stored.
 - Send a batch that names one live row and one row another client deleted, and one that moves a row onto a deleted parent. Each answer is a 404 and nothing in the batch is stored, never a 200 that saves the live row and drops the other.
 
