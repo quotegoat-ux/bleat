@@ -2,6 +2,13 @@
 
 This port applies the Cursor → Claude Code substitutions in skill bodies. Earlier drafts left them flagged; this revision resolves them. A later pass added a Codex build that shares the same skills; see [Codex port](#codex-port) below.
 
+## 1.22.0 — reuse the helper that exists, every machine's keys and file names
+
+Port-specific: lessons from Quote-Goat/quote-goat-core for 2026-12-21 to 2026-12-28. Keep them on the next sync.
+
+- `principle-laziness-protocol`: reuse before you write. Human review asked for an existing helper instead of a new copy on about 19 of the 26 reviewed PRs this week, nearly all moving stories to browser tests (#7261, #7308, #7320, #7348, #7363, #7402): a new `eventuallyFound` beside `findEl`, a second `openActions`, `ALL` beside `FULL_ACCESS`, a cost-line builder that matched `estimateLine` field for field. The check: grep the shared folders and sibling files for the selector or call before writing one, and move a private copy to the shared folder in the same change. Its description and the just-bleat-it index now name helpers, fixtures and test waits.
+- `principle-test-against-real-shapes`: "every machine" also covers file names that differ only by case (`rowChanges.ts` beside `RowChanges.tsx` broke on a Mac or Windows checkout, #7308) and shortcut hints. Three bugs in two days showed Mac glyphs on Windows (#7278, #7310, #7334), and one hint still named Shift+Enter after #7204 moved the add-line key to Ctrl+Shift+=.
+
 ## 1.21.0 — a failed load is not "none", blanks are not zero, the user's clock, rows that tie, every way out, check-then-write
 
 Port-specific: lessons from Quote-Goat/quote-goat-core for 2026-11-30 to 2026-12-21. Keep them on the next sync. The 2026-11-30 and 2026-12-07 weeks were drafted as 1.19.0 and 1.20.0 and closed unmerged when those versions shipped other work, so they land here with this week's.
